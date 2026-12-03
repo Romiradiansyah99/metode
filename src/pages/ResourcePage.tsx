@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Calculator, Package, AlertCircle } from 'lucide-react'
+import { usePersisted } from '../lib/usePersisted'
 
 interface ProdRate {
   id: string
@@ -142,9 +143,9 @@ const RATES: ProdRate[] = [
 ]
 
 export default function ResourcePage() {
-  const [rateId, setRateId] = useState(RATES[0].id)
-  const [volume, setVolume] = useState('120')
-  const [crews, setCrews] = useState('1')
+  const [rateId, setRateId] = usePersisted('metode.res.rate', RATES[0].id)
+  const [volume, setVolume] = usePersisted('metode.res.vol', '120')
+  const [crews, setCrews] = usePersisted('metode.res.crews', '1')
 
   const rate = RATES.find((r) => r.id === rateId)!
   const vol = Math.max(0, parseFloat(volume) || 0)
@@ -160,7 +161,7 @@ export default function ResourcePage() {
   return (
     <div className="page">
       <div className="ph">
-        <div className="ph-eyebrow">Modul 05</div>
+        <div className="ph-eyebrow">Modul 06</div>
         <h1>Tenaga & Material</h1>
         <p>
           Hitung kebutuhan tenaga dari volume pekerjaan, bukan dari perasaan. Kalau durasi dan jumlah tukang sudah

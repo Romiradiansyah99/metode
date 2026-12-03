@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react'
 import { Printer, Check, FileDown, Lock } from 'lucide-react'
 import { methods, disciplines } from '../data/methods'
+import { usePersisted } from '../lib/usePersisted'
 
 export default function MethodPage() {
   const [disc, setDisc] = useState(disciplines[0])
   const [methodId, setMethodId] = useState(methods.find((m) => m.discipline === disciplines[0])!.id)
-  const [project, setProject] = useState('')
-  const [location, setLocation] = useState('')
-  const [prepared, setPrepared] = useState('')
-  const [revision, setRevision] = useState('R0')
+  const [project, setProject] = usePersisted('metode.ms.project', '')
+  const [location, setLocation] = usePersisted('metode.ms.loc', '')
+  const [prepared, setPrepared] = usePersisted('metode.ms.by', '')
+  const [revision, setRevision] = usePersisted('metode.ms.rev', 'R0')
 
   const filtered = useMemo(() => methods.filter((m) => m.discipline === disc), [disc])
   const method = useMemo(() => methods.find((m) => m.id === methodId) ?? filtered[0], [methodId, filtered])
@@ -28,7 +29,7 @@ export default function MethodPage() {
   return (
     <div className="page page-wide">
       <div className="ph no-print">
-        <div className="ph-eyebrow">Modul 02</div>
+        <div className="ph-eyebrow">Modul 03</div>
         <h1>Method Statement</h1>
         <p>
           Pilih disiplin dan aktivitas. Dokumen di sebelah kanan terisi otomatis: urutan kerja, kebutuhan tenaga,

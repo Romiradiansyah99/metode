@@ -297,9 +297,10 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
 .thesis .v { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
 .thesis .v b { color: var(--ink); font-weight: 500; }
 
-.mod:last-child { grid-column: 1 / -1; }
-.mod:last-child p { max-width: 78ch; }
-.mod:last-child .mod-stat { max-width: 420px; }
+/* odd final card spans the row so the grid never orphans */
+.mod-grid.odd .mod:last-child { grid-column: 1 / -1; }
+.mod-grid.odd .mod:last-child p { max-width: 78ch; }
+.mod-grid.odd .mod:last-child .mod-stat { max-width: 420px; }
 
 .mod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .mod {
@@ -615,6 +616,19 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
   .doc-sign { grid-template-columns: 1fr; gap: 18px; }
   .clause-3 { grid-template-columns: 1fr; }
   .clause-body { padding-left: 18px; }
+
+  /* calendar rows: stack dates under the name on phones */
+  .cal-row {
+    grid-template-columns: auto 1fr 24px !important;
+    row-gap: 7px !important;
+  }
+  .cal-row .cal-dates {
+    grid-column: 1 / -1;
+    display: flex !important;
+    gap: 20px;
+    padding-left: 2px;
+  }
+  .cal-row .cal-date { text-align: left !important; }
 }
 
 /* ── print ──────────────────────────────────────────── */

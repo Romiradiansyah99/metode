@@ -1,30 +1,5 @@
-export interface CrewLine {
-  role: string;
-  qty: number;
-  unit: string;
-}
-
-export interface HoldPoint {
-  code: string;
-  description: string;
-  witness: 'Hold' | 'Witness' | 'Review';
-}
-
-export interface MethodTemplate {
-  id: string;
-  discipline: string;
-  activity: string;
-  summary: string;
-  references: string[];
-  sequence: string[];
-  crew: CrewLine[];
-  equipment: string[];
-  materials: string[];
-  hazards: { hazard: string; control: string }[];
-  holdPoints: HoldPoint[];
-  durationDays: number;
-  productivityNote: string;
-}
+import type { MethodTemplate, CrewLine, HoldPoint } from './types'
+import { methodsExtra } from './methods-extra'
 
 export const disciplines = [
   'Struktur',
@@ -33,7 +8,7 @@ export const disciplines = [
   'Sipil / Infrastruktur',
 ];
 
-export const methods: MethodTemplate[] = [
+const coreMethods: MethodTemplate[] = [
   {
     id: 'str-kolom',
     discipline: 'Struktur',
@@ -427,3 +402,5 @@ export const methods: MethodTemplate[] = [
       'Untuk jalan 500 meter lebar 6 meter dengan base course 20 cm, satu tim dengan 1 roller butuh 12 sampai 16 hari. Pengujian kepadatan per lapis adalah yang paling sering membuat jadwal mundur, siapkan lab di lokasi.',
   },
 ];
+
+export const methods: MethodTemplate[] = [...coreMethods, ...methodsExtra]

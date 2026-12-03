@@ -1,4 +1,4 @@
-import { Network, FileSignature, Ruler, Scale, Users, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Network, FileSignature, Ruler, Scale, Users, ArrowRight, ArrowUpRight, CalendarDays } from 'lucide-react'
 import type { PageKey } from '../App'
 
 const MODULES = [
@@ -11,12 +11,20 @@ const MODULES = [
     stat: [['4', 'fase'], ['15', 'dokumen'], ['34', 'alasan tolak']],
   },
   {
+    key: 'calendar' as PageKey,
+    icon: CalendarDays,
+    title: 'Jadwal Submission',
+    sub: 'Kalender kerja',
+    desc: 'Masukkan tanggal mulai kerja, seluruh 15 submission dihitung mundur jadi tanggal nyata. Kapan harus mulai menyiapkan, kapan batas kirim, mana yang sudah lewat.',
+    stat: [['15', 'tanggal'], ['CSV', 'ekspor'], ['auto', 'tersimpan']],
+  },
+  {
     key: 'method' as PageKey,
     icon: FileSignature,
     title: 'Method Statement',
     sub: 'Pembangun dokumen',
     desc: 'Pilih disiplin dan aktivitas, keluar method statement lengkap: urutan kerja, tenaga, alat, material, JSA, dan hold point QC. Siap dicetak dan diserahkan.',
-    stat: [['6', 'template'], ['4', 'disiplin'], ['PDF', 'siap']],
+    stat: [['14', 'template'], ['4', 'disiplin'], ['PDF', 'siap']],
   },
   {
     key: 'drawing' as PageKey,
@@ -54,7 +62,8 @@ export default function HomePage({ onNavigate }: { onNavigate: (p: PageKey) => v
         </h1>
         <p>
           Sembilan dari sepuluh kegagalan proyek bukan soal teknis. Itu soal dokumen yang tidak pernah dibuat,
-          urutan kerja yang tidak dipahami, dan kontrak yang ditandatangani tanpa dibaca. Metode menutup celah itu.
+          urutan kerja yang tidak dipahami, dan kontrak yang ditandatangani tanpa dibaca. Metode menutup celah itu,
+          dan menyimpannya di browser kamu supaya tidak perlu mengisi ulang besok.
         </p>
       </div>
 
@@ -74,13 +83,13 @@ export default function HomePage({ onNavigate }: { onNavigate: (p: PageKey) => v
         <div>
           <div className="k">Pendekatan</div>
           <div className="v">
-            Lima modul yang dipakai <b>sambil bekerja</b>, bukan kursus yang selesai lalu dilupakan.
+            Enam modul yang dipakai <b>sambil bekerja</b>, bukan kursus yang selesai lalu dilupakan.
           </div>
         </div>
       </div>
 
       <div className="ph-eyebrow" style={{ marginBottom: 12 }}>Modul</div>
-      <div className="mod-grid">
+      <div className={`mod-grid${MODULES.length % 2 ? ' odd' : ''}`}>
         {MODULES.map((m) => {
           const Icon = m.icon
           return (
@@ -112,12 +121,12 @@ export default function HomePage({ onNavigate }: { onNavigate: (p: PageKey) => v
         <div style={{ flex: 1 }}>
           <div className="label" style={{ marginBottom: 6 }}>Mulai dari sini</div>
           <div style={{ fontSize: 13.5, color: 'var(--ink-2)' }}>
-            Kalau kamu baru masuk satu proyek, buka Peta Submission dulu. Itu memberi tahu apa yang harus kamu
-            siapkan di 14 hari ke depan.
+            Kalau kamu baru masuk satu proyek, isi tanggal mulai kerja di Jadwal Submission. Dalam satu menit
+            kamu tahu dokumen mana yang harus disiapkan minggu ini, dan mana yang sudah lewat.
           </div>
         </div>
-        <button className="btn btn-primary" onClick={() => onNavigate('submission')}>
-          Buka Peta Submission <ArrowRight size={14} />
+        <button className="btn btn-primary" onClick={() => onNavigate('calendar')}>
+          Buka Jadwal Submission <ArrowRight size={14} />
         </button>
       </div>
     </div>

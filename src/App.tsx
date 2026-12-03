@@ -8,6 +8,7 @@ import {
   Users,
   ChevronRight,
   Home,
+  CalendarDays,
 } from 'lucide-react'
 
 import HomePage from './pages/HomePage'
@@ -16,21 +17,31 @@ import MethodPage from './pages/MethodPage'
 import DrawingsPage from './pages/DrawingsPage'
 import ContractPage from './pages/ContractPage'
 import ResourcePage from './pages/ResourcePage'
+import CalendarPage from './pages/CalendarPage'
 
-export type PageKey = 'home' | 'submission' | 'method' | 'drawing' | 'contract' | 'resource'
+export type PageKey =
+  | 'home'
+  | 'submission'
+  | 'calendar'
+  | 'method'
+  | 'drawing'
+  | 'contract'
+  | 'resource'
 
 const NAV: { key: PageKey; label: string; group: string; icon: any; idx: string }[] = [
   { key: 'home', label: 'Ikhtisar', group: 'Ringkasan', icon: Home, idx: '' },
   { key: 'submission', label: 'Peta Submission', group: 'Alur Kerja', icon: Network, idx: '01' },
-  { key: 'method', label: 'Method Statement', group: 'Alur Kerja', icon: FileSignature, idx: '02' },
-  { key: 'drawing', label: 'Baca Gambar', group: 'Alur Kerja', icon: Ruler, idx: '03' },
-  { key: 'contract', label: 'Kontrak 101', group: 'Bisnis', icon: Scale, idx: '04' },
-  { key: 'resource', label: 'Tenaga & Material', group: 'Bisnis', icon: Users, idx: '05' },
+  { key: 'calendar', label: 'Jadwal Submission', group: 'Alur Kerja', icon: CalendarDays, idx: '02' },
+  { key: 'method', label: 'Method Statement', group: 'Alur Kerja', icon: FileSignature, idx: '03' },
+  { key: 'drawing', label: 'Baca Gambar', group: 'Alur Kerja', icon: Ruler, idx: '04' },
+  { key: 'contract', label: 'Kontrak 101', group: 'Bisnis', icon: Scale, idx: '05' },
+  { key: 'resource', label: 'Tenaga & Material', group: 'Bisnis', icon: Users, idx: '06' },
 ]
 
 const TITLES: Record<PageKey, string> = {
   home: 'Ikhtisar',
   submission: 'Peta Submission',
+  calendar: 'Jadwal Submission',
   method: 'Method Statement',
   drawing: 'Baca Gambar',
   contract: 'Kontrak 101',
@@ -117,6 +128,7 @@ export default function App() {
 
         {page === 'home' && <HomePage onNavigate={navigate} />}
         {page === 'submission' && <SubmissionsPage />}
+        {page === 'calendar' && <CalendarPage />}
         {page === 'method' && <MethodPage />}
         {page === 'drawing' && <DrawingsPage />}
         {page === 'contract' && <ContractPage />}

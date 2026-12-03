@@ -8,7 +8,7 @@ export default function ContractPage() {
   return (
     <div className="page">
       <div className="ph">
-        <div className="ph-eyebrow">Modul 04</div>
+        <div className="ph-eyebrow">Modul 05</div>
         <h1>Kontrak 101</h1>
         <p>
           Delapan klausul yang paling sering membuat kontraktor kehilangan uang. Untuk setiap klausul: apa isinya,

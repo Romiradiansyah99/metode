@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Check, FileText, ListChecks } from 'lucide-react'
 import { drawingTypes, readingSteps, prelimChecks } from '../data/drawings'
+import { usePersisted } from '../lib/usePersisted'
 
 export default function DrawingsPage() {
-  const [done, setDone] = useState<Record<string, boolean>>({})
+  const [done, setDone] = usePersisted<Record<string, boolean>>('metode.checks', {})
   const [tab, setTab] = useState<'steps' | 'checks'>('steps')
 
   const toggle = (id: string) => setDone((d) => ({ ...d, [id]: !d[id] }))
@@ -12,7 +13,7 @@ export default function DrawingsPage() {
   return (
     <div className="page">
       <div className="ph">
-        <div className="ph-eyebrow">Modul 03</div>
+        <div className="ph-eyebrow">Modul 04</div>
         <h1>Baca Gambar</h1>
         <p>
           Gambar yang salah dibaca menghasilkan pekerjaan yang dibongkar. Tiga bagian: jenis gambar dan statusnya,
