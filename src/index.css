@@ -618,13 +618,25 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* ── print ──────────────────────────────────────────── */
 @media print {
+  @page { margin: 14mm 12mm; }
   body { background: #fff; }
   body::before, .rail, .topbar, .build-side, .no-print { display: none !important; }
   .shell { display: block; }
   .main { display: block; }
   .page { padding: 0; max-width: none; }
   .build-grid { display: block; }
-  .doc { padding: 0; background: #fff; box-shadow: none; font-size: 10pt; }
-  .doc-sec { page-break-inside: avoid; }
-  .doc-table { page-break-inside: avoid; }
+  .doc { padding: 0; background: #fff; box-shadow: none; font-size: 8.6pt; line-height: 1.42; }
+  .doc-head { padding-bottom: 9px; margin-bottom: 14px; }
+  .doc-head h2 { font-size: 14pt; }
+  .doc-meta { margin-top: 10px; gap: 8px; }
+  .doc-sec { margin-bottom: 11px; }
+  .doc-sec h3 { font-size: 8.2pt; margin-bottom: 5px; padding-bottom: 3px; }
+  .doc-sec li { margin-bottom: 2.5px; }
+  .doc-sec p { margin-bottom: 4px; }
+  .doc-table { font-size: 7.8pt; }
+  .doc-table th { font-size: 6.6pt; padding: 3px 5px; }
+  .doc-table td { padding: 3px 5px; }
+  .doc-sec, .doc-table, .doc-sign, .doc-head { page-break-inside: avoid; }
+  .doc-sign { margin-top: 16px; padding-top: 10px; gap: 20px; page-break-before: auto; }
+  .doc-sign .s-k { margin-bottom: 20px; }
 }
